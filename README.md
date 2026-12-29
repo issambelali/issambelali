@@ -14,7 +14,7 @@ to show** to the passenger.
 
 ---
 
-## 1 · What you see
+##  · What you see
 
 The app has 3 parts, which are also the 3 parts of your presentation: **the demo** (the city), **the problem**
 (the challenge), **the answers** (insights).
@@ -35,40 +35,9 @@ The app has 3 parts, which are also the 3 parts of your presentation: **the demo
 The demo "today" is fixed at **Wednesday 2 December 2026** (a rainy morning), so every team works with the same data and
 gets the same numbers.
 
-## 3 · The challenge
 
-### The problem
-Today the estimate is a **placeholder**: the old fixed tariff *"150 DA + 50 DA per km"*. It ignores the hour, the
-traffic, the rain, the demand, the airport, the night and the car. On the recent rides it is wrong by **about 35 %**,
-and it is below the meter on almost every ride: the drivers are underpaid.
 
-### Your question
-*Before each ride: how much will the meter say?*
-
-| | |
-|---|---|
-| One row | one ride |
-| Target | `fare_da` (the price of the meter, DA → **regression**) |
-| When | when the ride is ordered: use only the **zones, the planned distance, the hour, the day, the rain, the demand and the car** |
-| Decision | the price shown to the passenger = estimate × MARGIN |
-| Success | ✅ your model's **error is smaller** than the baseline *"median price per km of the hour"*<br>✅ your price shown **balances** the drivers underpaid and the passengers overcharged |
-
-### Your data (folder `data/`, also in PostgreSQL)
-
-| File | One row = | Columns |
-|---|---|---|
-| `rides.csv` | one ride of the last 2 years (Jan 2025 → Dec 2026) | ride_id, day, weekday, pickup_zone, dropoff_zone, distance_km (planned), hour, rain, requests_nearby, drivers_nearby, car, duration_min, wait_min, rating, tip_da, fare_da |
-| `requests.csv` | one ride requested this morning (7h–10h) | the same, without duration_min, wait_min, rating, tip_da, fare_da |
-| `zones.csv` | one of the 12 zones of Algiers | zone, x_km, y_km (position on a plan, in km) |
-
-Read these before you start:
-- **Never use** `duration_min`, `wait_min`, `rating` or `tip_da` as features: they are known only **after** the ride.
-  The duration explains the meter very well… but nobody knows it before.
-- **Like real data, it must be cleaned:** some fares are typed in centimes (100 × too big), some distances are 0 (the
-  GPS was lost), pickup zones are typed in many ways, some rain values are empty, some rides are duplicated.
-- **Demand matters:** `requests_nearby / drivers_nearby` > 1 means more passengers than free drivers: the price goes up.
-
-## 5 · How it is built (you do not need to change it)
+##  · How it is built 
 
 ```
 Browser (HTML/CSS/JS, no internet)  ──►  FastAPI (Python)  ──►  PostgreSQL
